@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AUTOMATION | Biznesni Avtomatlashtirish & IT Yechimlar Ekotizimi</title>
+  <meta name="description" content="CRM, ERP, 1C, POS, WMS, HRM va SCM tizimlarini yagona ekotizimga birlashtirish. O'zbekiston biznesi uchun premium avtomatlashtirish yechimlari.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            },
+            dark: {
+              950: '#07090e',
+              900: '#0c1017',
+              850: '#111726',
+              800: '#172033',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#07090e] text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-sky-500/30 selection:text-white">
+
+  <!-- Ambient Glowing Background Orbs -->
+  <div class="ambient-orb w-[600px] h-[600px] bg-sky-500/10 top-[-100px] left-1/2 -translate-x-1/2"></div>
+  <div class="ambient-orb w-[500px] h-[500px] bg-purple-600/10 top-[800px] right-[-100px]"></div>
+  <div class="ambient-orb w-[550px] h-[550px] bg-emerald-500/10 top-[2200px] left-[-150px]"></div>
+  <div class="ambient-orb w-[600px] h-[600px] bg-blue-600/10 top-[3600px] right-[-100px]"></div>
+
+  <!-- Top Informational Bar -->
+  <div class="bg-slate-950/80 border-b border-slate-800/80 text-xs py-2 px-4 relative z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-400">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5 text-emerald-400 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          24/7 Monitoring & Texnik Qo'llab-quvvatlash
+        </span>
+        <span class="hidden md:inline text-slate-600">|</span>
+        <span class="hidden md:flex items-center gap-1 hover:text-slate-200 transition">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i> Toshkent sh., Chilonzor, IT Park rezidenti
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+998712004545" class="flex items-center gap-1.5 hover:text-sky-400 transition font-medium text-slate-200">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sky-400"></i> +998 (71) 200-45-45
+        </a>
+        <button id="sound-toggle-btn" class="flex items-center gap-1 px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 hover:border-slate-700 transition" title="Tovush effektlarini yoqish/o'chirish">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span class="hidden sm:inline text-[11px] text-slate-300">Ovoz: Yoqilgan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#07090e]/85 backdrop-blur-xl border-b border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-purple-600 p-[1px] shadow-lg shadow-sky-500/20 group-hover:shadow-sky-500/40 transition">
+          <div class="w-full h-full bg-[#0a0e17] rounded-[11px] flex items-center justify-center">
+            <i data-lucide="network" class="w-6 h-6 text-sky-400 group-hover:scale-110 transition-transform"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-xl tracking-tight text-white">NEXUS</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold border border-sky-500/30">ERP & IT</span>
+          </div>
+          <span class="text-[11px] text-slate-400 block tracking-wider uppercase font-medium">Automation Systems</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#systems" class="hover:text-sky-400 transition flex items-center gap-1">
+          <span>7 Asosiy Tizim</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+        </a>
+        <a href="#integration" class="hover:text-sky-400 transition">Integratsiya Arxitekturasi</a>
+        <a href="#industries" class="hover:text-sky-400 transition">Sohalar</a>
+        <a href="#metrics" class="hover:text-sky-400 transition">Natijalar</a>
+        <a href="#calculator" class="hover:text-sky-400 transition">ROI Kalkulyator</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="#contact" class="btn-neon-cyan px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-lg">
+          <span>Bepul Demo Olish</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-800 bg-slate-950/95 backdrop-blur-2xl px-6 py-6 space-y-4">
+      <a href="#systems" class="block text-base font-medium text-slate-300 hover:text-sky-400">7 Asosiy Tizim (Bento Grid)</a>
+      <a href="#integration" class="block text-base font-medium text-slate-300 hover:text-sky-400">Integratsiya Sxemasi</a>
+      <a href="#industries" class="block text-base font-medium text-slate-300 hover:text-sky-400">Kimlar Uchun Mos</a>
+      <a href="#metrics" class="block text-base font-medium text-slate-300 hover:text-sky-400">Mijozlar Natijalari & Raqamlar</a>
+      <a href="#calculator" class="block text-base font-medium text-slate-300 hover:text-sky-400">ROI Kalkulyatori</a>
+      <div class="pt-4 border-t border-slate-800">
+        <a href="#contact" class="btn-neon-cyan w-full text-center py-3 rounded-xl font-semibold text-sm block">
+          Bepul Konsultatsiya & Demo Olish
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- =========================================================================
+       HERO SECTION (ASOSIY EKRAN)
+       ========================================================================= -->
+  <section class="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-grid-pattern">
+    <canvas id="hero-particle-canvas" class="absolute inset-0 pointer-events-none w-full h-full opacity-60"></canvas>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Top Pill -->
+      <div class="flex justify-center mb-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-sky-500/30 text-xs font-semibold text-sky-300 shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+          <span>150+ yirik korxonalarda sinovdan o'tgan integratsiyalashgan ekotizim</span>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+        </div>
+      </div>
+
+      <!-- Main Headline -->
+      <div class="text-center max-w-4xl mx-auto mb-8">
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.12] mb-6">
+          Biznesingizni <span class="text-gradient-cyan">A dan Ya gacha</span> avtomatlashtiramiz
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto font-normal">
+          Mijozlar bilan ishlash (CRM), moliya va resurslar (ERP), 1C buxgalteriya, tezkor kassa (POS), omborxona (WMS), kadrlar (HRM) va ta'minot zanjirini (SCM) <span class="text-sky-400 font-semibold">yagona aqlli ekotizimga</span> birlashtiramiz.
+        </p>
+      </div>
+
+      <!-- Hero CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="#contact" class="btn-neon-cyan px-8 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-3 w-full sm:w-auto shadow-xl">
+          <i data-lucide="play-circle" class="w-5 h-5 text-sky-200"></i>
+          <span>Bepul konsultatsiya va Demo olish</span>
+        </a>
+        <a href="#integration" class="glass-card px-7 py-4 rounded-xl font-semibold text-base text-slate-200 hover:text-white flex items-center justify-center gap-2 w-full sm:w-auto border border-slate-700/60 hover:border-slate-500 transition">
+          <i data-lucide="git-merge" class="w-5 h-5 text-purple-400"></i>
+          <span>Integratsiya Arxitekturasi</span>
+        </a>
+      </div>
+
+      <!-- ==========================================
+           FLOATING 3D ANALYTICS DASHBOARD PREVIEW
+           ========================================== -->
+      <div class="perspective-container max-w-5xl mx-auto">
+        <div class="tilt-3d glass-panel rounded-2xl p-4 sm:p-7 border border-slate-700/80 shadow-[0_20px_70px_rgba(0,0,0,0.7)] relative animate-float-slow">
+          
+          <!-- Top Window Controls -->
+          <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-3 text-xs font-mono text-slate-400 hidden sm:inline">nexus://enterprise-dashboard.live</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-medium flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 7 Tizim Sinxron
+              </span>
+              <span class="text-xs text-slate-400 font-mono hidden md:inline">Yangilanish: Real-vaqt</span>
+            </div>
+          </div>
+
+          <!-- Live KPI Row -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
+            <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span>Oylik Sof Tushum</span>
+                <span class="text-emerald-400 font-semibold flex items-center text-[11px]"><i data-lucide="trending-up" class="w-3 h-3 mr-0.5"></i> +28.4%</span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">1,842.5 mln <span class="text-xs font-normal text-slate-400">UZS</span></div>
+              <div class="text-[11px] text-slate-500 mt-1">ERP & POS konsolidatsiyasi</div>
+            </div>
+
+            <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span>Sotuv Voronkasi (CRM)</span>
+                <span class="text-sky-400 font-semibold text-[11px]">342 bitim</span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-sky-400">624.8 mln <span class="text-xs font-normal text-slate-400">UZS</span></div>
+              <div class="text-[11px] text-slate-500 mt-1">Konversiya darajasi: 34.8%</div>
+            </div>
+
+            <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span>Ombor Aniqligi (WMS)</span>
+                <span class="text-purple-400 font-semibold text-[11px]">TSD Faol</span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-purple-400">99.85%</div>
+              <div class="text-[11px] text-slate-500 mt-1">8,420 SKU tovar nazorati</div>
+            </div>
+
+            <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span>1C & Soliq Sinxron</span>
+                <span class="text-amber-400 font-semibold text-[11px]">0 xato</span>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-amber-400">Didox 100%</div>
+              <div class="text-[11px] text-slate-500 mt-1">Elektron hisob-fakturalar</div>
+            </div>
+          </div>
+
+          <!-- Main Dashboard Interactive Chart & Live Feeds -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            
+            <!-- Left Chart Area -->
+            <div class="lg:col-span-2 p-4 sm:p-5 rounded-xl bg-slate-900/70 border border-slate-800/80">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i data-lucide="activity" class="w-4 h-4 text-sky-400"></i>
+                    Barcha Filiallar Bo'yicha Konsolidatsiya Grafigi
+                  </h4>
+                  <p class="text-xs text-slate-400">Kassa tushumi, xaridlar va marjinallik dinamikasi</p>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs bg-slate-800 px-2.5 py-1 rounded-lg text-slate-300 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span> So'nggi 30 kun
+                </div>
+              </div>
+
+              <!-- Simulated SVG Line Area Chart -->
+              <div class="h-44 sm:h-52 w-full relative">
+                <svg viewBox="0 0 500 180" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="purpleGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.2"/>
+                      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Horizontal Grid lines -->
+                  <line x1="0" y1="30" x2="500" y2="30" stroke="#1e293b" stroke-dasharray="4"/>
+                  <line x1="0" y1="80" x2="500" y2="80" stroke="#1e293b" stroke-dasharray="4"/>
+                  <line x1="0" y1="130" x2="500" y2="130" stroke="#1e293b" stroke-dasharray="4"/>
+
+                  <!-- Secondary trend line -->
+                  <path d="M 0 140 Q 70 120 125 110 T 250 95 T 375 70 T 500 45" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3 3" opacity="0.6"/>
+
+                  <!-- Main Area Curve -->
+                  <path d="M 0 150 Q 60 130 125 90 T 250 75 T 375 40 T 500 20 L 500 180 L 0 180 Z" fill="url(#chartGradient)"/>
+                  <path d="M 0 150 Q 60 130 125 90 T 250 75 T 375 40 T 500 20" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+
+                  <!-- Glowing Dot on Peak -->
+                  <circle cx="500" cy="20" r="5" fill="#00f2fe" filter="drop-shadow(0 0 8px #00f2fe)"/>
+                  <circle cx="375" cy="40" r="4" fill="#38bdf8"/>
+                  <circle cx="250" cy="75" r="4" fill="#38bdf8"/>
+                  <circle cx="125" cy="90" r="4" fill="#38bdf8"/>
+                </svg>
+
+                <div class="absolute bottom-1 left-2 text-[10px] text-slate-500 font-mono">01-kun</div>
+                <div class="absolute bottom-1 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 font-mono">15-kun</div>
+                <div class="absolute bottom-1 right-2 text-[10px] text-sky-400 font-mono font-bold">Bugun: Rekord savdo ▲</div>
+              </div>
+            </div>
+
+            <!-- Right Live Stream Events -->
+            <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Jonli Operatsiyalar Oqimi
+                  </h4>
+                  <span class="text-[10px] text-slate-500 font-mono">0.12s avval</span>
+                </div>
+
+                <div class="space-y-2.5 text-xs">
+                  <div class="p-2.5 rounded-lg bg-slate-800/50 border border-slate-700/40 flex items-start gap-2.5">
+                    <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0"></i>
+                    <div>
+                      <div class="font-semibold text-white">POS Kassa #3 (Toshkent City)</div>
+                      <div class="text-slate-400 text-[11px]">840,000 UZS to'lov qabul qilindi (Click QR)</div>
+                    </div>
+                  </div>
+
+                  <div class="p-2.5 rounded-lg bg-slate-800/50 border border-slate-700/40 flex items-start gap-2.5">
+                    <i data-lucide="box" class="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0"></i>
+                    <div>
+                      <div class="font-semibold text-white">WMS Omborxona</div>
+                      <div class="text-slate-400 text-[11px]">TSD orqali 45 ta buyurtma yacheykadan terildi</div>
+                    </div>
+                  </div>
+
+                  <div class="p-2.5 rounded-lg bg-slate-800/50 border border-slate-700/40 flex items-start gap-2.5">
+                    <i data-lucide="file-check-2" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
+                    <div>
+                      <div class="font-semibold text-white">1C & Soliq.uz</div>
+                      <div class="text-slate-400 text-[11px]">Didox: 18 ta elektron hisobvaraq-faktura tasdiqlandi</div>
+                    </div>
+                  </div>
+
+                  <div class="p-2.5 rounded-lg bg-slate-800/50 border border-slate-700/40 flex items-start gap-2.5">
+                    <i data-lucide="user-check" class="w-4 h-4 text-pink-400 mt-0.5 flex-shrink-0"></i>
+                    <div>
+                      <div class="font-semibold text-white">HRM Face ID</div>
+                      <div class="text-slate-400 text-[11px]">Barcha xodimlar davomati tabelga avto-yozildi</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+                <span>Ma'lumotlar bazasi kechikishi:</span>
+                <span class="text-emerald-400 font-mono font-semibold">14 ms (Tezkor)</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Floating Badges in 3D Space -->
+          <div class="hidden md:flex absolute -top-5 -right-5 tilt-inner px-4 py-2.5 rounded-xl bg-slate-800/90 border border-sky-400/40 shadow-xl backdrop-blur-xl items-center gap-2.5 animate-float-slow">
+            <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></div>
+            <div class="text-xs">
+              <span class="font-bold text-white block">1C & POS Sinxronizatsiya</span>
+              <span class="text-slate-400 text-[10px]">Qoldiqlar xatosi: 0.00%</span>
+            </div>
+          </div>
+
+          <div class="hidden md:flex absolute -bottom-6 -left-6 tilt-inner-deep px-4 py-2.5 rounded-xl bg-slate-800/90 border border-purple-400/40 shadow-xl backdrop-blur-xl items-center gap-2.5 animate-float-reverse">
+            <i data-lucide="shield-check" class="w-5 h-5 text-purple-400"></i>
+            <div class="text-xs">
+              <span class="font-bold text-white block">Bank Darajasidagi Xavfsizlik</span>
+              <span class="text-slate-400 text-[10px]">End-to-end SSL shifrlash</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       TIZIMLAR KATALOGI (BENTO GRID) — 7 TA ASOSIY TIZIM
+       ========================================================================= -->
+  <section id="systems" class="py-24 relative bg-[#090d15] border-t border-b border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-xs font-semibold text-sky-400 mb-4">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          7 Ta Asosiy Avtomatlashtirish Tizimi
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Korxonangiz uchun <span class="text-gradient-cyan">Bento-Grid Tizimlar</span> Katalogi
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          Har bir tizim mustaqil ishlashi yoki umumiy yagona ekotizimga oson integratsiya qilinishi mumkin. Har bir modulda kamida 3 ta strategik afzallik mavjud.
+        </p>
+      </div>
+
+      <!-- Bento Grid Container -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+
+        <!-- 1. CRM CARD (Col-span-7) -->
+        <div class="lg:col-span-7 glass-card bento-card-crm rounded-2xl p-6 sm:p-8 flex flex-col justify-between group border border-slate-800 hover:border-rose-500/40">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                  <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-mono font-semibold text-rose-400 tracking-wider">01. TIZIM</span>
+                  <h3 class="text-2xl font-bold text-white">CRM Tizimi</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 border border-rose-500/30 text-rose-300">
+                Sotuv +35%
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-6 font-medium">
+              Mijozlar bilan ishlash va sotuv voronkasini to'liq avtomatlashtirish. Barcha aloqa kanallari (Telegram, WhatsApp, Instagram, qo'ng'iroqlar) yagona oynada.
+            </p>
+
+            <!-- 3 Main Benefits -->
+            <div class="space-y-3 mb-6">
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <i data-lucide="check-circle" class="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Sotuv voronkasi (Pipeline) konversiyasi +35%</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Lidlarni avtomatik qabul qilish va menejerlar o'rtasida teng taqsimlash.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <i data-lucide="check-circle" class="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Telegram, WhatsApp va IP-telefoniya 100% integratsiyasi</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Barcha suhbatlar va qo'ng'iroq audioyozuvlari mijoz kartochkasida saqlanadi.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <i data-lucide="check-circle" class="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Avtomatik eslatmalar va 1 daqiqada hisob-faktura</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Qayta aloqa vaqtlari eslatiladi, shartnomalar avtomatik generatsiya qilinadi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Telegram Bot & Didox integratsiyasiga tayyor</span>
+            <button onclick="openSystemModal('crm')" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-semibold flex items-center gap-1.5 transition">
+              <span>Batafsil ko'rish</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. ERP CARD (Col-span-5) -->
+        <div class="lg:col-span-5 glass-card bento-card-erp rounded-2xl p-6 sm:p-8 flex flex-col justify-between group border border-slate-800 hover:border-sky-500/40">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400">
+                  <i data-lucide="layers" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-mono font-semibold text-sky-400 tracking-wider">02. TIZIM</span>
+                  <h3 class="text-2xl font-bold text-white">ERP Tizimi</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 border border-sky-500/30 text-sky-300">
+                Boshqaruv
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-6 font-medium">
+              Korxona moliyasi, ishlab chiqarish (MRP), tannarx va barcha resurslarni yagona tizimda boshqarish.
+            </p>
+
+            <!-- 3 Main Benefits -->
+            <div class="space-y-3 mb-6">
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <i data-lucide="check-circle" class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Daromad, xarajat va P&L hisoboti real vaqtda</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Cash Flow, operatsion foyda va balans har soniyada ko'rinadi.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <i data-lucide="check-circle" class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Ishlab chiqarish (MRP) va tannarx hisobi</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Texnologik xaritalar, xomashyo sarfi va har bir mahsulot tannarxi.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <i data-lucide="check-circle" class="w-4 h-4 text-sky-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Markazlashgan boshqaruv paneli</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Barcha filiallar va omborlar yagona rahbar kabinetida.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Ko'p valyutali va filialli boshqaruv</span>
+            <button onclick="openSystemModal('erp')" class="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-semibold flex items-center gap-1.5 transition">
+              <span>Batafsil ko'rish</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 1C INTEGRATSIYASI (Col-span-4) -->
+        <div class="lg:col-span-4 glass-card bento-card-1c rounded-2xl p-6 sm:p-7 flex flex-col justify-between group border border-slate-800 hover:border-amber-500/40">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <i data-lucide="database" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono font-semibold text-amber-400 tracking-wider">03. TIZIM</span>
+                  <h3 class="text-xl font-bold text-white">1C Integratsiyasi</h3>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                1C Rasmiy
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-xs leading-relaxed mb-5">
+              Buxgalteriya, soliq va ombor hisobini 1C dasturida to'liq avtomatlashtirish hamda boshqa tizimlar bilan integratsiya qilish.
+            </p>
+
+            <div class="space-y-2.5 mb-5">
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> O'zbekiston soliq hisobiga to'liq moslik
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">QQS, foyda solig'i va barcha soliq hisobotlari avtomatik tayyorlanadi.</p>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Didox & Soliq.uz (E-hisobvaraq)
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Elektron hisob-fakturalarni 1 tugma bilan qabul qilish va provodkalar.</p>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Bank-Klient & POS 2 tomonlama sinxron
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Bank ko'chirmalari avtomatik yuklanadi, to'lovlar moslashtiriladi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">1C 8.3 & Cloud 1C</span>
+            <button onclick="openSystemModal('one_c')" class="text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">
+              Batafsil <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. POS KASSA (Col-span-4) -->
+        <div class="lg:col-span-4 glass-card bento-card-pos rounded-2xl p-6 sm:p-7 flex flex-col justify-between group border border-slate-800 hover:border-emerald-500/40">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono font-semibold text-emerald-400 tracking-wider">04. TIZIM</span>
+                  <h3 class="text-xl font-bold text-white">POS Kassa Tizimi</h3>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                &lt; 3 soniya
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-xs leading-relaxed mb-5">
+              Do'konlar, restoranlar va savdo nuqtalari uchun tezkor, xatolarsiz kassa tizimi va fiskal integratsiya.
+            </p>
+
+            <div class="space-y-2.5 mb-5">
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> 3 soniyada chek & Oflayn rejim
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Internet uzilib qolganda ham savdo to'xtamaydi, qayta tiklanadi.</p>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Click, Payme & Uzum QR to'lovlar
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Terminalga avtomatik summa yuboriladi, kassir xatosi 0 ga tushadi.</p>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Sodiqlik, keshbek va smenalar
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Mijozlar telefon raqami orqali bonus to'playdi, X/Z hisobotlar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">Fiskal chek & Markirovka</span>
+            <button onclick="openSystemModal('pos')" class="text-xs text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+              Batafsil <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. WMS OMBORXONA (Col-span-4) -->
+        <div class="lg:col-span-4 glass-card bento-card-wms rounded-2xl p-6 sm:p-7 flex flex-col justify-between group border border-slate-800 hover:border-purple-500/40">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                  <i data-lucide="package" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono font-semibold text-purple-400 tracking-wider">05. TIZIM</span>
+                  <h3 class="text-xl font-bold text-white">WMS Omborxona</h3>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 border border-purple-500/30 text-purple-300">
+                99.9% Aniqlik
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-xs leading-relaxed mb-5">
+              Omborxona, shtrix-kodlash va tovar qoldiqlarini real vaqtda manzilli saqlash bilan boshqarish.
+            </p>
+
+            <div class="space-y-2.5 mb-5">
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-purple-400"></i> Manzilli saqlash (Yacheykalashtirish)
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Har bir tovar aniq o'z qatori, javoni va qutisida saqlanadi.</p>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-purple-400"></i> TSD skanerlar & Tezkor terish
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Skaner orqali qabul va jo'natish. Inson xatolari 99.9% ga kamayadi.</p>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-purple-400"></i> FIFO / FEFO & To'xtovsiz inventarizatsiya
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Yaroqlilik muddati nazorati va omborni to'xtatmasdan sanash.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">TSD & Shtrix-kod Printerlar</span>
+            <button onclick="openSystemModal('wms')" class="text-xs text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1">
+              Batafsil <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. HRM KADRLAR (Col-span-6) -->
+        <div class="lg:col-span-6 glass-card bento-card-hrm rounded-2xl p-6 sm:p-7 flex flex-col justify-between group border border-slate-800 hover:border-pink-500/40">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                  <i data-lucide="user-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-mono font-semibold text-pink-400 tracking-wider">06. TIZIM</span>
+                  <h3 class="text-xl font-bold text-white">HRM Kadrlar & Ish Haqi</h3>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-500/15 border border-pink-500/30 text-pink-300">
+                Face ID Davomat
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">
+              Xodimlar davomati, ish haqi, KPI va kadrlar bo'limini to'liq raqamlashtirish.
+            </p>
+
+            <div class="space-y-2.5 mb-5">
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-pink-400"></i> Face ID biometriya orqali soxtalashtirilmas davomat
+                </h4>
+                <p class="text-xs text-slate-400 mt-1">Kechikishlar, kelmaganliklar va erta ketishlar real vaqtda qayd etiladi.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-pink-400"></i> Avtomatik tabel (Timesheet) va oylik hisoblash
+                </h4>
+                <p class="text-xs text-slate-400 mt-1">Oylik, soatbay va ishbay ish haqini hisoblash 3 daqiqa vaqt oladi.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-pink-400"></i> Shaffof KPI va bonuslar reytingi
+                </h4>
+                <p class="text-xs text-slate-400 mt-1">Har bir xodim o'z bonusini shaxsiy kabinetida ko'rib, motivatsiyalanadi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-slate-400">ZKTeco, Hikvision & Mehnat.uz</span>
+            <button onclick="openSystemModal('hrm')" class="px-3.5 py-1.5 rounded-lg bg-pink-500/20 text-pink-300 hover:bg-pink-500/30 text-xs font-semibold flex items-center gap-1 transition">
+              <span>Batafsil</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 7. SCM TA'MINOT ZANJIRI (Col-span-6) -->
+        <div class="lg:col-span-6 glass-card bento-card-scm rounded-2xl p-6 sm:p-7 flex flex-col justify-between group border border-slate-800 hover:border-cyan-500/40">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                  <i data-lucide="truck" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-mono font-semibold text-cyan-400 tracking-wider">07. TIZIM</span>
+                  <h3 class="text-xl font-bold text-white">SCM Ta'minot Zanjiri</h3>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">
+                Aqlli Xarid & GPS
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">
+              Ta'minot zanjiri, xaridlar va logistika jarayonlarini yagona zanjirda nazorat qilish.
+            </p>
+
+            <div class="space-y-2.5 mb-5">
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i> Xarid buyurtmalarini AI orqali rejalashtirish
+                </h4>
+                <p class="text-xs text-slate-400 mt-1">Tovar va xomashyo tugashini oldindan bashorat qilib avtomatik buyurtma beradi.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i> Yetkazib beruvchilar reytingi va narxlar tahlili
+                </h4>
+                <p class="text-xs text-slate-400 mt-1">Eng arzon, sifatli va tezkor hamkorlarni taqqoslash va B2B tenderlar.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i> Transport logistikasi va GPS kuzatuv
+                </h4>
+                <p class="text-xs text-slate-400 mt-1">Optimal yetkazib berish marshruti va yukning harakatini mijozga SMS qilish.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Marshrutlash & Avto-Xarid</span>
+            <button onclick="openSystemModal('scm')" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 text-xs font-semibold flex items-center gap-1 transition">
+              <span>Batafsil</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       INTEGRATSIYA BLOKI (INTERACTIVE ARCHITECTURE FLOW)
+       ========================================================================= -->
+  <section id="integration" class="py-24 relative overflow-hidden bg-[#070a10]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-400 mb-4">
+          <i data-lucide="git-merge" class="w-3.5 h-3.5"></i>
+          Markaziy Integratsiya Arxitekturasi
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Tizimlar O'zaro <span class="text-gradient-purple">Qanday Bog'lanadi?</span>
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          Biznesingizda ma'lumotlar qayta qo'lda kiritilmaydi. POS kassadagi bitta xarid soniyalar ichida butun kompaniya bo'ylab avtomatik aks etadi.
+        </p>
+      </div>
+
+      <!-- Interactive Flow Visualizer Card -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl relative">
+        
+        <!-- Controls Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <button id="sim-play-btn" class="btn-neon-cyan px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Jonli Simulyatsiyani Boshlash</span>
+            </button>
+            <div class="flex items-center gap-1.5">
+              <button id="sim-prev-btn" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button id="sim-next-btn" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs">
+            <span class="text-slate-400">Jarayon bosqichi:</span>
+            <span id="sim-step-counter" class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 font-mono font-bold text-sky-400">
+              1 / 6
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-900 h-1.5 rounded-full mb-10 overflow-hidden">
+          <div id="sim-progress-bar" class="bg-gradient-to-r from-sky-400 via-purple-500 to-emerald-400 h-full transition-all duration-500" style="width: 16.66%;"></div>
+        </div>
+
+        <!-- Node Connection Diagram (Grid Nodes) -->
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-3 sm:gap-4 mb-10">
+          
+          <!-- Node 1: POS -->
+          <div id="node-pos" data-node-id="node-pos" class="flow-node cursor-pointer p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 text-center transition-all hover:scale-105">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-bold text-white">POS Kassa</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Savdo & Chek</div>
+          </div>
+
+          <!-- Node 2: WMS -->
+          <div id="node-wms" data-node-id="node-wms" class="flow-node cursor-pointer p-4 rounded-2xl bg-slate-900/90 border border-purple-500/30 text-center transition-all hover:scale-105">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-2">
+              <i data-lucide="package" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-bold text-white">WMS Ombor</div>
+            <div class="text-[10px] text-purple-400 mt-0.5">Avto-qoldiq</div>
+          </div>
+
+          <!-- Node 3: 1C -->
+          <div id="node-1c" data-node-id="node-1c" class="flow-node cursor-pointer p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30 text-center transition-all hover:scale-105">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-2">
+              <i data-lucide="database" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-bold text-white">1C Buxgalteriya</div>
+            <div class="text-[10px] text-amber-400 mt-0.5">Provodka & Soliq</div>
+          </div>
+
+          <!-- Node 4: CRM -->
+          <div id="node-crm" data-node-id="node-crm" class="flow-node cursor-pointer p-4 rounded-2xl bg-slate-900/90 border border-rose-500/30 text-center transition-all hover:scale-105">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-2">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-bold text-white">CRM Tizim</div>
+            <div class="text-[10px] text-rose-400 mt-0.5">Mijoz & Keshbek</div>
+          </div>
+
+          <!-- Node 5: ERP -->
+          <div id="node-erp" data-node-id="node-erp" class="flow-node cursor-pointer p-4 rounded-2xl bg-slate-900/90 border border-sky-500/30 text-center transition-all hover:scale-105">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-2">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-bold text-white">ERP Boshqaruv</div>
+            <div class="text-[10px] text-sky-400 mt-0.5">Real-time P&L</div>
+          </div>
+
+          <!-- Node 6: SCM -->
+          <div id="node-scm" data-node-id="node-scm" class="flow-node cursor-pointer p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30 text-center transition-all hover:scale-105">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-2">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-bold text-white">SCM Xarid</div>
+            <div class="text-[10px] text-cyan-400 mt-0.5">Avto-buyurtma</div>
+          </div>
+
+        </div>
+
+        <!-- Live Step Explanation Box -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-950/80 p-6 sm:p-8 rounded-2xl border border-slate-800">
+          
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <span id="sim-badge" class="px-3 py-1 text-xs font-semibold rounded-full border text-emerald-400 border-emerald-500/40 bg-emerald-500/10">
+                  01. Savdo boshlanishi
+                </span>
+                <span class="text-xs text-slate-500 font-mono">Real-time Event Stream</span>
+              </div>
+              <h3 id="sim-title" class="text-xl sm:text-2xl font-bold text-white mb-3">
+                1-Bosqich: POS Kassada Savdo Amalga Oshdi
+              </h3>
+              <p id="sim-desc" class="text-slate-300 text-sm leading-relaxed mb-6 font-normal">
+                Xaridor do'kondan 1,200,000 UZS ga tovar xarid qildi. Click QR orqali to'lov 2 soniyada o'tdi va fiskal chek chop etildi.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <div class="text-xs text-slate-300">
+                <strong class="text-white block">Inson aralashuvi: 0%</strong>
+                Qo'lda hisobot to'ldirish, qog'ozbozlik va kechki nomutanosibliklar butunlay yo'q qilingan.
+              </div>
+            </div>
+          </div>
+
+          <!-- Code / Payload Viewer -->
+          <div class="lg:col-span-5">
+            <div class="bg-[#080d1a] border border-slate-800 rounded-xl p-4 font-mono text-xs">
+              <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-800 text-[11px] text-slate-400">
+                <span>NEXUS_BUS_EVENT.json</span>
+                <span class="text-emerald-400">STATUS: DELIVERED</span>
+              </div>
+              <pre id="sim-json" class="text-sky-300 overflow-x-auto max-h-48 whitespace-pre leading-relaxed font-mono-code"></pre>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       KIMLAR UCHUN MOS (TARGET INDUSTRIES)
+       ========================================================================= -->
+  <section id="industries" class="py-24 relative bg-[#090d15] border-t border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-400 mb-4">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+          Sohaviy Tayyor Yechimlar
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Biznesingiz Qaysi Sohaga Tegishli?
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          Biz har bir sohaning nozik jihatlarini (kamomad, muddat, tannarx, xodimlar) chuqur bilamiz va mos tizimlar to'plamini taqdim etamiz.
+        </p>
+      </div>
+
+      <!-- Industry Tabs Navigation -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+        <button class="industry-tab-btn active px-6 py-3 rounded-xl border text-sm font-semibold transition flex items-center gap-2 border-sky-400 text-sky-400 bg-sky-500/10" data-target="ind-retail">
+          <i data-lucide="store" class="w-4 h-4"></i>
+          <span>Chakana Savdo (Retail)</span>
+        </button>
+        <button class="industry-tab-btn px-6 py-3 rounded-xl border border-slate-800 text-slate-400 text-sm font-semibold transition flex items-center gap-2 hover:border-slate-700 hover:text-slate-200" data-target="ind-wholesale">
+          <i data-lucide="boxes" class="w-4 h-4"></i>
+          <span>Ulgurji Distribyutsiya</span>
+        </button>
+        <button class="industry-tab-btn px-6 py-3 rounded-xl border border-slate-800 text-slate-400 text-sm font-semibold transition flex items-center gap-2 hover:border-slate-700 hover:text-slate-200" data-target="ind-manufacturing">
+          <i data-lucide="factory" class="w-4 h-4"></i>
+          <span>Ishlab Chiqarish</span>
+        </button>
+        <button class="industry-tab-btn px-6 py-3 rounded-xl border border-slate-800 text-slate-400 text-sm font-semibold transition flex items-center gap-2 hover:border-slate-700 hover:text-slate-200" data-target="ind-services">
+          <i data-lucide="coffee" class="w-4 h-4"></i>
+          <span>Xizmat Ko'rsatish & HoReCa</span>
+        </button>
+      </div>
+
+      <!-- Industry Tab Contents -->
+      
+      <!-- 1. Retail Content -->
+      <div id="ind-retail" class="industry-content glass-card rounded-3xl p-6 sm:p-10 border border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-mono font-bold text-sky-400 tracking-wider">RETAIL & SHOP NETWORKS</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-4">
+              Supermarketlar, Kiyim Do'konlari va Savdo Tarmoqlari
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Kassadagi uzun navbatlar, kassir kamomadlari, tovar yo'qolishi va qoldiqlar chalkashligiga barham bering. POS + WMS + 1C + CRM yagona to'plami bilan savdo nuqtalaringizni to'liq nazorat qiling.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Kassada xizmat vaqti 3 soniyagacha tushadi
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Click, Payme, Uzum va terminallar bir joyda
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Markirovka (Asl Belgisi) avtomatik tekshiruv
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Do'konlararo tovar harakati va transfer
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-slate-400">Tavsiya etiladigan paket:</span>
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/30">POS + WMS + 1C + CRM</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-6 border border-slate-800 text-center">
+            <div class="text-4xl font-extrabold text-emerald-400 mb-1">0%</div>
+            <div class="text-sm font-semibold text-white mb-4">Kassir Kamomadi va O'g'rilik</div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Videokuzatuv va chek operatsiyalarining integratsiyasi orqali har bir kassa cheki va tovar harakati tiyinigacha shaffof nazoratda bo'ladi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Wholesale Content -->
+      <div id="ind-wholesale" class="industry-content hidden glass-card rounded-3xl p-6 sm:p-10 border border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-mono font-bold text-purple-400 tracking-wider">WHOLESALE & DISTRIBUTION</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-4">
+              Ulgurji Savdo, Distribyutorlar va Optom Omborlar
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Savdo agentlari buyurtmalarni to'g'ridan-to'g'ri planshet yoki smartfondan oladi, ombor TSD orqali 5 barobar tezroq yuklaydi, haydovchilarga esa avtomatik marshrut beriladi.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Savdo agentlari uchun mobil kabinet
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Debitorlik qarzdorlik qat'iy nazorati
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-purple-400"></i> TSD orqali partiyalar va muddat nazorati
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Haydovchilar logistikasi va GPS kuzatuv
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-slate-400">Tavsiya etiladigan paket:</span>
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 text-xs font-bold border border-purple-500/30">WMS + SCM + 1C + CRM</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-6 border border-slate-800 text-center">
+            <div class="text-4xl font-extrabold text-purple-400 mb-1">5x</div>
+            <div class="text-sm font-semibold text-white mb-4">Buyurtma Yuklash Tezligi</div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Manzilli saqlash (yacheykalashtirish) tufayli har qanday yuklovchi tovar joyini soniyada topadi, chalkashishlar 99.9% ga kamayadi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Manufacturing Content -->
+      <div id="ind-manufacturing" class="industry-content hidden glass-card rounded-3xl p-6 sm:p-10 border border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-mono font-bold text-amber-400 tracking-wider">MANUFACTURING & PRODUCTION</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-4">
+              Fabrika, Zavod va Ishlab Chiqarish Korxonalari
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Tekstil, mebel, oziq-ovqat, plastmassa va qurilish materiallari ishlab chiqaruvchilari uchun xomashyo sarfidan boshlab tayyor mahsulot tannarxigacha to'liq MRP avtomatizatsiyasi.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-amber-400"></i> Texnologik xarita va retsepturalar
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-amber-400"></i> Xomashyo va yordamchi materiallar sarfi
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-amber-400"></i> Ishbay ish haqi va unumdorlik hisobi
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-amber-400"></i> Uskunalar va sexlar yuklamasi
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-slate-400">Tavsiya etiladigan paket:</span>
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30">ERP (MRP) + WMS + 1C + HRM</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-6 border border-slate-800 text-center">
+            <div class="text-4xl font-extrabold text-amber-400 mb-1">100%</div>
+            <div class="text-sm font-semibold text-white mb-4">Tannarx Shaffofligi</div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Mahsulot tannarxi taxminiy emas, balki elektr energiyasi, xomashyo va ish haqini o'z ichiga olgan holda tiyinigacha aniq hisoblanadi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Services Content -->
+      <div id="ind-services" class="industry-content hidden glass-card rounded-3xl p-6 sm:p-10 border border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-mono font-bold text-rose-400 tracking-wider">SERVICES & HOSPITALITY</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-4">
+              Restoranlar, Mehmonxonalar, Tibbiyot & Xizmat Ko'rsatish
+            </h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Mijozlar bilan uzoq muddatli munosabat, xodimlar motivatsiyasi va buyurtmalarni o'z vaqtida bajarilishini ta'minlovchi xizmat sohasi yechimlari.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-rose-400"></i> Stollar, bron qilish va menyu boshqaruvi
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-rose-400"></i> Xizmat ko'rsatish sifati bo'yicha NPS tahlil
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-rose-400"></i> Ofitsiantlar va mutaxassislar KPI tizimi
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                <i data-lucide="check" class="w-4 h-4 text-rose-400"></i> Onlayn to'lovlar va avtomatik fiskalizatsiya
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-slate-400">Tavsiya etiladigan paket:</span>
+              <span class="px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-300 text-xs font-bold border border-rose-500/30">CRM + POS + HRM + ERP</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-6 border border-slate-800 text-center">
+            <div class="text-4xl font-extrabold text-rose-400 mb-1">+45%</div>
+            <div class="text-sm font-semibold text-white mb-4">Mijozlarning Qaytishi (Retention)</div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Muntazam eslatmalar, keshbek va moslashtirilgan xabarlar mijozlarni qayta-qayta xarid qilishiga undaydi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       MIJOZLAR NATIJALARI, RAQAMLAR VA JONLI ROI KALKULYATORI
+       ========================================================================= -->
+  <section id="metrics" class="py-24 relative bg-[#07090e] border-t border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Metrics Big Numbers -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-xs font-semibold text-sky-400 mb-4">
+          <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+          Raqamlarda Bizning Natijalarimiz
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Haqiqiy Ko'rsatkichlar va <span class="text-gradient-cyan">Iqtisodiy Samara</span>
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          Biz quruq so'zlar bilan emas, biznesingiz hisob raqamida saqlanib qoladigan va ko'payadigan sof mablag' bilan o'lchanamiz.
+        </p>
+      </div>
+
+      <!-- 4 Big Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 text-center">
+          <div class="text-4xl sm:text-5xl font-black text-sky-400 mb-2">+40%</div>
+          <div class="text-base font-bold text-white mb-1">Vaqtni Tejash</div>
+          <p class="text-xs text-slate-400">
+            Kunlik hisobotlar, ma'lumot qidirish va qog'ozbozlikka sarflanadigan vaqt qisqaradi.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 text-center">
+          <div class="text-4xl sm:text-5xl font-black text-emerald-400 mb-2">-95%</div>
+          <div class="text-base font-bold text-white mb-1">Xatolarni Kamaytirish</div>
+          <p class="text-xs text-slate-400">
+            Kassir xatolari, ombor kamomadi va hisob-kitobdagi inson omili butunlay bartaraf etiladi.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 text-center">
+          <div class="text-4xl sm:text-5xl font-black text-purple-400 mb-2">+35%</div>
+          <div class="text-base font-bold text-white mb-1">Sotuvni Oshirish</div>
+          <p class="text-xs text-slate-400">
+            Lidlarni tez qayta ishlash, mijozlar bazasi va keshbek tizimi evaziga konversiya oshadi.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 text-center">
+          <div class="text-4xl sm:text-5xl font-black text-amber-400 mb-2">1.5 oy</div>
+          <div class="text-base font-bold text-white mb-1">Qaytuv Muddati</div>
+          <p class="text-xs text-slate-400">
+            Avtomatlashtirishga sarflangan har bir so'm investitsiya 45 kun ichida o'zini to'liq qoplaydi.
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- ==========================================
+           JONLI ROI KALKULYATORI (CALCULATOR)
+           ========================================== -->
+      <div id="calculator" class="max-w-4xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 border border-slate-700/80 shadow-2xl relative">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 text-xs font-bold border border-sky-500/20 mb-2">
+            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+            Interaktiv ROI Hisoblagich
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Avtomatlashtirish Sizga Qancha Foyda Keltiradi?
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Biznesingizning oylik aylanmasi va xodimlar sonini kiriting:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          
+          <!-- Slider 1: Turnover -->
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-xs font-bold text-slate-300">Oylik aylanma (UZS):</label>
+              <span id="roi-turnover-val" class="text-sm font-extrabold text-sky-400 font-mono">500 mln UZS</span>
+            </div>
+            <input id="roi-turnover" type="range" min="100" max="5000" step="50" value="500" class="w-full">
+            <div class="flex justify-between text-[10px] text-slate-500 mt-2 font-mono">
+              <span>100 mln</span>
+              <span>1 mlrd</span>
+              <span>5 mlrd UZS</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Employees -->
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-xs font-bold text-slate-300">Xodimlar soni:</label>
+              <span id="roi-employees-val" class="text-sm font-extrabold text-purple-400 font-mono">25 nafar</span>
+            </div>
+            <input id="roi-employees" type="range" min="5" max="250" step="5" value="25" class="w-full">
+            <div class="flex justify-between text-[10px] text-slate-500 mt-2 font-mono">
+              <span>5 kishi</span>
+              <span>50 kishi</span>
+              <span>250+ nafar</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Calculated Results Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-slate-950/80 border border-slate-800 mb-6">
+          <div class="text-center p-2">
+            <div class="text-xs text-slate-400 mb-1">Tejaladigan vaqt</div>
+            <div id="roi-saved-hours" class="text-lg sm:text-xl font-extrabold text-white font-mono">550 soat</div>
+            <div class="text-[10px] text-slate-500">oyiga</div>
+          </div>
+
+          <div class="text-center p-2">
+            <div class="text-xs text-slate-400 mb-1">Kamomad oldini olish</div>
+            <div id="roi-saved-losses" class="text-lg sm:text-xl font-extrabold text-emerald-400 font-mono">16 mln UZS</div>
+            <div class="text-[10px] text-slate-500">oyiga</div>
+          </div>
+
+          <div class="text-center p-2">
+            <div class="text-xs text-slate-400 mb-1">Qo'shimcha sotuv</div>
+            <div id="roi-extra-revenue" class="text-lg sm:text-xl font-extrabold text-sky-400 font-mono">+29 mln UZS</div>
+            <div class="text-[10px] text-slate-500">oyiga</div>
+          </div>
+
+          <div class="text-center p-2">
+            <div class="text-xs text-slate-400 mb-1">Qaytuv muddati</div>
+            <div id="roi-payback-days" class="text-lg sm:text-xl font-extrabold text-amber-400 font-mono">38 kun</div>
+            <div class="text-[10px] text-slate-500">to'liq oqlanish</div>
+          </div>
+        </div>
+
+        <!-- Total Monthly Impact Banner -->
+        <div class="flex flex-col sm:flex-row items-center justify-between p-4 rounded-xl bg-gradient-to-r from-sky-500/10 via-purple-500/10 to-emerald-500/10 border border-sky-500/30 gap-4">
+          <div class="text-center sm:text-left">
+            <span class="text-xs text-slate-400 block">Kompaniyangiz uchun umumiy oylik sof samara:</span>
+            <span id="roi-net-monthly" class="text-2xl sm:text-3xl font-extrabold text-white">45 mln UZS / oy</span>
+          </div>
+          <a href="#contact" class="btn-neon-cyan px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap shadow-lg">
+            Ushbu Yechimni Joriy Qilish
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       ARIZA QOLDIRISH FORMASI (LEAD CAPTURE FORM)
+       ========================================================================= -->
+  <section id="contact" class="py-24 relative overflow-hidden bg-[#090d15] border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-xs font-semibold text-sky-400 mb-4">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          Bepul Audit & Demo
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Biznesingizni <span class="text-gradient-cyan">Bugun Avtomatlashtiring</span>
+        </h2>
+        <p class="text-slate-400 text-base">
+          Ma'lumotlaringizni qoldiring. Bosh IT-arxitektorimiz siz bilan 15 daqiqa ichida bog'lanib, bepul audit va shaxsiy demo ko'rsatib beradi.
+        </p>
+      </div>
+
+      <!-- Main Form Card -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-slate-700/80 shadow-[0_20px_80px_rgba(0,0,0,0.8)]">
+        <form id="lead-form" class="space-y-6">
+          
+          <!-- Row 1: Name & Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                F.I.Sh (Ismingiz va lavozimingiz) <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <i data-lucide="user" class="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input id="lead-name" type="text" required placeholder="Masalan: Azizbek Rahimov (Direktor)" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition">
+              </div>
+            </div>
+
+            <div>
+              <label for="lead-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                Telefon Raqamingiz (+998) <span class="text-rose-400">*</span>
+              </label>
+              <div class="relative">
+                <i data-lucide="phone" class="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input id="lead-phone" type="text" required placeholder="+998 (90) 123-45-67" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white font-mono placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition">
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Company Name -->
+          <div>
+            <label for="lead-company" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+              Kompaniyangiz nomi
+            </label>
+            <div class="relative">
+              <i data-lucide="building-2" class="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input id="lead-company" type="text" placeholder="Masalan: Silk Road Trade MCHJ" class="w-full bg-slate-900/90 border border-slate-800 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition">
+            </div>
+          </div>
+
+          <!-- Row 3: Biznes Yo'nalishi -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">
+              Biznesingiz Yo'nalishi <span class="text-rose-400">*</span>
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="business_type" value="Chakana savdo" checked class="accent-sky-500">
+                <span class="text-xs font-semibold text-slate-200">Chakana savdo</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="business_type" value="Ulgurji distribyutsiya" class="accent-sky-500">
+                <span class="text-xs font-semibold text-slate-200">Ulgurji savdo</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="business_type" value="Ishlab chiqarish" class="accent-sky-500">
+                <span class="text-xs font-semibold text-slate-200">Ishlab chiqarish</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                <input type="radio" name="business_type" value="Xizmat ko'rsatish" class="accent-sky-500">
+                <span class="text-xs font-semibold text-slate-200">Xizmat & HoReCa</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Row 4: Kerakli Tizimlarni Tanlash (Multi-select Pills) -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Qaysi Tizimlar Kerak? (Keraklisini bosing) <span class="text-rose-400">*</span>
+              </label>
+              <span class="text-[11px] text-slate-500">Bir nechta tizim tanlash mumkin</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" class="system-pill active px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/90 text-slate-300" data-system="CRM">
+                CRM (Sotuv)
+              </button>
+              <button type="button" class="system-pill active px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/90 text-slate-300" data-system="ERP">
+                ERP (Moliya)
+              </button>
+              <button type="button" class="system-pill active px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/90 text-slate-300" data-system="1C">
+                1C (Buxgalteriya)
+              </button>
+              <button type="button" class="system-pill px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/90 text-slate-300" data-system="POS">
+                POS (Kassa)
+              </button>
+              <button type="button" class="system-pill px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/90 text-slate-300" data-system="WMS">
+                WMS (Ombor)
+              </button>
+              <button type="button" class="system-pill px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/90 text-slate-300" data-system="HRM">
+                HRM (Kadrlar)
+              </button>
+              <button type="button" class="system-pill px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/90 text-slate-300" data-system="SCM">
+                SCM (Xarid & Logistika)
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 5: Notes -->
+          <div>
+            <label for="lead-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+              Qo'shimcha savol yoki loyiha tafsilotlari
+            </label>
+            <textarea id="lead-notes" rows="3" placeholder="Hozirgi tizimingiz, xodimlar soni yoki muammolar haqida yozishingiz mumkin..." class="w-full bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition resize-none"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button type="submit" class="btn-neon-cyan w-full py-4 rounded-xl font-extrabold text-base flex items-center justify-center gap-3 shadow-2xl">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span>Bepul Konsultatsiya va Demo Olish</span>
+            </button>
+            <p class="text-[11px] text-slate-500 text-center mt-3 flex items-center justify-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i>
+              Ma'lumotlaringiz 100% maxfiy saqlanadi va uchinchi shaxslarga berilmaydi.
+            </p>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       FOOTER (ZAMONAVIY PODVAL)
+       ========================================================================= -->
+  <footer class="bg-slate-950 border-t border-slate-800/80 pt-16 pb-12 relative z-10 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 p-[1px]">
+              <div class="w-full h-full bg-[#0a0e17] rounded-[11px] flex items-center justify-center">
+                <i data-lucide="network" class="w-5 h-5 text-sky-400"></i>
+              </div>
+            </div>
+            <span class="font-extrabold text-lg text-white">NEXUS AUTOMATION</span>
+          </div>
+          <p class="text-slate-400 leading-relaxed mb-6 max-w-sm">
+            O'zbekistondagi o'rta va yirik bizneslarni CRM, ERP, 1C, POS, WMS, HRM hamda SCM tizimlari orqali avtomatlashtirishga ixtisoslashgan yetakchi IT kompaniya.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://t.me" target="_blank" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-sky-400 hover:border-sky-500/40 transition">
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-pink-400 hover:border-pink-500/40 transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-blue-400 hover:border-blue-500/40 transition">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 7 Tizim Links -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">7 Ta Asosiy Tizim</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#systems" onclick="openSystemModal('crm')" class="hover:text-sky-400 transition">CRM (Mijozlar)</a></li>
+            <li><a href="#systems" onclick="openSystemModal('erp')" class="hover:text-sky-400 transition">ERP (Moliya & MRP)</a></li>
+            <li><a href="#systems" onclick="openSystemModal('one_c')" class="hover:text-sky-400 transition">1C Integratsiyasi</a></li>
+            <li><a href="#systems" onclick="openSystemModal('pos')" class="hover:text-sky-400 transition">POS Kassa</a></li>
+            <li><a href="#systems" onclick="openSystemModal('wms')" class="hover:text-sky-400 transition">WMS Omborxona</a></li>
+            <li><a href="#systems" onclick="openSystemModal('hrm')" class="hover:text-sky-400 transition">HRM Kadrlar & KPI</a></li>
+            <li><a href="#systems" onclick="openSystemModal('scm')" class="hover:text-sky-400 transition">SCM Ta'minot Zanjiri</a></li>
+          </ul>
+        </div>
+
+        <!-- Solutions Links -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Sohaviy Yechimlar</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#industries" class="hover:text-sky-400 transition">Chakana Savdo (Retail)</a></li>
+            <li><a href="#industries" class="hover:text-sky-400 transition">Ulgurji Distribyutsiya</a></li>
+            <li><a href="#industries" class="hover:text-sky-400 transition">Ishlab Chiqarish</a></li>
+            <li><a href="#industries" class="hover:text-sky-400 transition">Xizmat Ko'rsatish & HoReCa</a></li>
+            <li><a href="#integration" class="hover:text-sky-400 transition">Integratsiya Sxemasi</a></li>
+            <li><a href="#calculator" class="hover:text-sky-400 transition">ROI Kalkulyatori</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact details -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Bog'lanish</h4>
+          <div class="space-y-3">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-sky-400 mt-0.5"></i>
+              <div>
+                <a href="tel:+998712004545" class="text-white hover:text-sky-400 font-semibold block">+998 (71) 200-45-45</a>
+                <span class="text-[11px] text-slate-500">Dushanba - Shanba, 09:00 - 19:00</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-sky-400 mt-0.5"></i>
+              <div>
+                <a href="mailto:info@nexus-it.uz" class="text-white hover:text-sky-400 block">info@nexus-it.uz</a>
+                <span class="text-[11px] text-slate-500">Tijoriy takliflar uchun</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-sky-400 mt-0.5"></i>
+              <div>
+                <span class="text-white block">Toshkent shahri</span>
+                <span class="text-[11px] text-slate-500">Chilonzor, IT Park rezidenti</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <div>
+          © 2026 NEXUS AUTOMATION. Barcha huquqlar himoyalangan.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-slate-400">Maxfiylik siyosati</a>
+          <a href="#" class="hover:text-slate-400">Foydalanish shartlari</a>
+          <a href="#" class="hover:text-slate-400">Xavfsizlik sertifikatlari</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- =========================================================================
+       MODAL 1: SYSTEM DETAILS MODAL
+       ========================================================================= -->
+  <div id="system-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
+    <div id="system-modal-content" class="w-full flex justify-center py-8">
+      <!-- Injected via JavaScript -->
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       MODAL 2: SUCCESS SUBMIT MODAL
+       ========================================================================= -->
+  <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="relative bg-slate-900 border border-slate-700 rounded-3xl p-8 max-w-md w-full text-center shadow-2xl">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto mb-4 animate-bounce">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-2xl font-extrabold text-white mb-2">Arizangiz Qabul Qilindi!</h3>
+      <p class="text-xs text-slate-300 leading-relaxed mb-5">
+        Bosh IT-konsultantimiz ma'lumotlaringizni o'rganib chiqib, 15 daqiqa ichida siz bilan bog'lanadi va bepul demo taqdimot tashkil qiladi.
+      </p>
+
+      <div id="success-lead-details" class="mb-6"></div>
+
+      <div class="space-y-3">
+        <button onclick="closeSuccessModal()" class="w-full py-3 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-white transition">
+          Yopish
+        </button>
+        <a href="https://t.me" target="_blank" class="block w-full py-3 rounded-xl font-bold text-xs bg-sky-500 hover:bg-sky-400 text-white transition">
+          <i data-lucide="send" class="w-3.5 h-3.5 inline mr-1"></i> Telegram orqali tezkor bog'lanish
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SCRIPTS -->
+  <script src="js/systems-data.js"></script>
+  <script src="js/integration-flow.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
